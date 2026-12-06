@@ -27,7 +27,7 @@
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
   "the-quiet-hour": {
-    main: "https://i.postimg.cc/PJbNT5zd/A-Life-Unsaid.jpg",
+    main: "https://i.postimg.cc/4xwGZhD8/A-Life-Unsaid.png",
     extra: [],
   },
   // Father, in Grey
