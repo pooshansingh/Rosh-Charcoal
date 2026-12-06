@@ -4,6 +4,7 @@ import { ArrowRight, Instagram } from "lucide-react";
 import { CONTACT } from "../lib/api";
 import { Reveal } from "../components/Reveal";
 import StudioFilm from "../components/StudioFilm";
+import { ABOUT_PHOTO } from "../siteImages";
 
 const process = [
   ["Reference", "It begins with a photograph that carries meaning — a glance, a moment, a person."],
@@ -25,7 +26,7 @@ export default function About() {
           <p className="mt-4 text-[#4a4a46] leading-relaxed">Every commission is a small act of remembering — for a family, a milestone, a person who mattered. I take that quietly, seriously.</p>
         </Reveal>
         <Reveal delay={0.12}>
-          <img src="https://images.unsplash.com/photo-1589637458063-7b054f0c18ab?crop=entropy&cs=srgb&fm=jpg&q=90&w=1100" alt="Rosh Charcoal's hand drawing with charcoal" className="w-full h-[600px] object-cover" />
+          <img src={ABOUT_PHOTO} alt="Rosh Charcoal's hand drawing with charcoal" className="w-full h-[600px] object-cover" />
         </Reveal>
       </section>
 

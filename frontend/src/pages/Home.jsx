@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowRight, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import { client, CONTACT, waLink } from "../lib/api";
+import { HOMEPAGE_HERO_ARTWORK, HOME_ARTIST_PHOTO, HOME_COMMISSION_PHOTO, HOME_INSTAGRAM_TILES } from "../siteImages";
 import { Reveal, LineReveal } from "../components/Reveal";
 import ArtworkCard from "../components/ArtworkCard";
 
@@ -24,7 +25,7 @@ export default function Home() {
   useEffect(() => {
     client.get("/artworks").then((r) => {
       setWorks(r.data.slice(0, 8));
-      setFeatured(r.data.find((a) => a.featured) || r.data[0]);
+      setFeatured((HOMEPAGE_HERO_ARTWORK && r.data.find((a) => a.slug === HOMEPAGE_HERO_ARTWORK.trim())) || r.data.find((a) => a.featured) || r.data[0]);
     }).catch(() => {});
     client.get("/journal").then((r) => setPosts(r.data.slice(0, 3))).catch(() => setPosts([]));
     client.get("/testimonials").then((r) => setTesti(r.data)).catch(() => {});
@@ -116,7 +117,7 @@ export default function Home() {
       <section className="px-6 md:px-10 py-24 md:py-32">
         <div className="max-w-[1300px] mx-auto grid md:grid-cols-2 gap-14 items-center">
           <Reveal>
-            <img src="https://images.unsplash.com/photo-1611414779790-abb3e1ec462e?crop=entropy&cs=srgb&fm=jpg&q=90&w=1200" alt="Rosh Charcoal drawing a portrait in the studio" className="w-full h-[560px] object-cover" />
+            <img src={HOME_ARTIST_PHOTO} alt="Rosh Charcoal drawing a portrait in the studio" className="w-full h-[560px] object-cover" />
           </Reveal>
           <Reveal delay={0.1}>
             <p className="label">The Artist</p>
@@ -147,7 +148,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <img src="https://images.unsplash.com/photo-1761726114786-eba9854b440d?crop=entropy&cs=srgb&fm=jpg&q=90&w=1000" alt="A framed charcoal portrait" className="w-full h-[520px] object-cover" />
+            <img src={HOME_COMMISSION_PHOTO} alt="A framed charcoal portrait" className="w-full h-[520px] object-cover" />
           </Reveal>
         </div>
       </section>
@@ -221,10 +222,10 @@ export default function Home() {
             <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="link-underline text-sm inline-flex items-center gap-2"><Instagram size={16} /> Follow Rosh Charcoal on Instagram</a>
           </Reveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {["photo-1748200099986-5ed2ca9ae4a6", "photo-1612641605722-60c66c66530c", "photo-1771257824559-0a4fc650d6cd", "photo-1674643925879-d457c6e93801"].map((id, i) => (
-              <Reveal key={id} delay={i * 0.05}>
+            {HOME_INSTAGRAM_TILES.map((id, i) => (
+              <Reveal key={i} delay={i * 0.05}>
                 <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="block overflow-hidden bg-[#EAE7E1] group relative">
-                  <img src={`https://images.unsplash.com/${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=700`} alt="Instagram artwork" loading="lazy" className="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={id} alt="Instagram artwork" loading="lazy" className="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-105" />
                   <ArrowUpRight className="absolute top-3 right-3 text-[#F6F3EE] opacity-0 group-hover:opacity-100 transition-opacity" size={20} />
                 </a>
               </Reveal>
