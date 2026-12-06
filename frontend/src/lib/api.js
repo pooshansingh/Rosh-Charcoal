@@ -1,4 +1,5 @@
 import axios from "axios";
+import { applyArtworkImages } from "../siteImages";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 export const client = axios.create({ baseURL: API });
@@ -8,6 +9,17 @@ client.interceptors.request.use((config) => {
   const t = localStorage.getItem("rc_token");
   if (t) config.headers.Authorization = `Bearer ${t}`;
   return config;
+});
+
+// Swap in artwork pictures set in src/siteImages.js
+client.interceptors.response.use((res) => {
+  const url = res.config?.url || "";
+  if (url.startsWith("/artworks")) {
+    const d = res.data;
+    if (Array.isArray(d)) res.data = d.map(applyArtworkImages);
+    else if (d && d.artwork) res.data = { ...d, artwork: applyArtworkImages(d.artwork), related: (d.related || []).map(applyArtworkImages) };
+  }
+  return res;
 });
 
 export const CONTACT = {
