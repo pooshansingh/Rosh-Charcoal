@@ -23,36 +23,58 @@
  *  extra = more pictures shown on that artwork's own page
  *          (optional). Example:
  *          extra: ["https://link-1.jpg", "https://link-2.jpg"],
+ *  hide  = true  -> the whole artwork (picture, name, everything) is
+ *                   removed from the Gallery, homepage and the rest of
+ *                   the site. Its page shows "not found".
+ *          false -> the artwork shows as normal.
  * ------------------------------------------------------------ */
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
   "the-quiet-hour": {
+    hide: false,
     main: "https://i.postimg.cc/Gm98qFYG/rosh-charcoal-bearded-man-framed.jpg",
+    extra: [],
+  },
+  // Father, in Grey
+  "father-in-grey": {
+    hide: false,
+    main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
     extra: [],
   },
   // Study No. 7
   "study-no-7": {
+    hide: false,
     main: "https://i.postimg.cc/tR24w19g/rosh-charcoal-woman-with-pipe-framed.jpg",
     extra: [],
   },
   // Unspoken
   "unspoken": {
+    hide: false,
     main: "https://i.postimg.cc/Hk7WrBX0/rosh-charcoal-woman-with-body-markings-framed.jpg",
-    extra: [],
-  },
-  // Father, in Grey
-  "father-in-grey": {
-    main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
     extra: [],
   },
   // Her Yellow Glance
   "her-yellow-glance": {
+    hide: false,
     main: "https://i.postimg.cc/C1ww60tr/rosh-charcoal-wave-framed.jpg",
     extra: [],
   },
   // Morning Face
   "morning-face": {
+    hide: false,
     main: "https://i.postimg.cc/SRvqsMsQ/rosh-charcoal-aerial-landscape-framed.jpg",
+    extra: [],
+  },
+  // Hands That Remember
+  "hands-that-remember": {
+    hide: false,
+    main: "",
+    extra: [],
+  },
+  // The Drawing Hand
+  "the-drawing-hand": {
+    hide: false,
+    main: "",
     extra: [],
   },
 };
@@ -101,6 +123,10 @@ export const ABOUT_PHOTO =
 
 
 /* ===== Nothing below needs editing ===== */
+export function isArtworkHidden(art) {
+  return !!(art && art.slug && ARTWORK_IMAGES[art.slug] && ARTWORK_IMAGES[art.slug].hide === true);
+}
+
 export function applyArtworkImages(art) {
   if (!art || typeof art !== "object" || !art.slug) return art;
   const o = ARTWORK_IMAGES[art.slug];
