@@ -67,13 +67,13 @@ export const ARTWORK_IMAGES = {
   },
   // Hands That Remember
   "hands-that-remember": {
-    hide: false,
+    hide: true,
     main: "",
     extra: [],
   },
   // The Drawing Hand
   "the-drawing-hand": {
-    hide: false,
+    hide: true,
     main: "",
     extra: [],
   },
