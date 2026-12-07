@@ -1,5 +1,5 @@
 import axios from "axios";
-import { applyArtworkImages } from "../siteImages";
+import { applyArtworkImages, isArtworkHidden } from "../siteImages";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 export const client = axios.create({ baseURL: API });
@@ -16,8 +16,13 @@ client.interceptors.response.use((res) => {
   const url = res.config?.url || "";
   if (url.startsWith("/artworks")) {
     const d = res.data;
-    if (Array.isArray(d)) res.data = d.map(applyArtworkImages);
-    else if (d && d.artwork) res.data = { ...d, artwork: applyArtworkImages(d.artwork), related: (d.related || []).map(applyArtworkImages) };
+    const visible = (list) => (list || []).filter((a) => !isArtworkHidden(a)).map(applyArtworkImages);
+    if (Array.isArray(d)) res.data = visible(d);
+    else if (d && d.artwork) {
+      // A hidden artwork's own page shows "not found"
+      if (isArtworkHidden(d.artwork)) return Promise.reject(new Error("Artwork hidden"));
+      res.data = { ...d, artwork: applyArtworkImages(d.artwork), related: visible(d.related) };
+    }
   }
   return res;
 });
