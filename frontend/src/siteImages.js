@@ -41,6 +41,12 @@ export const ARTWORK_IMAGES = {
     main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
     extra: [],
   },
+  // The Drawing Hand
+  "the-drawing-hand": {
+    hide: true,
+    main: "",
+    extra: [],
+  },
   // Study No. 7
   "study-no-7": {
     hide: false,
@@ -67,12 +73,6 @@ export const ARTWORK_IMAGES = {
   },
   // Hands That Remember
   "hands-that-remember": {
-    hide: true,
-    main: "",
-    extra: [],
-  },
-  // The Drawing Hand
-  "the-drawing-hand": {
     hide: true,
     main: "",
     extra: [],
