@@ -30,11 +30,6 @@ export const ARTWORK_IMAGES = {
     main: "https://i.postimg.cc/Gm98qFYG/rosh-charcoal-bearded-man-framed.jpg",
     extra: [],
   },
-  // Father, in Grey
-  "father-in-grey": {
-    main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
-    extra: [],
-  },
   // Study No. 7
   "study-no-7": {
     main: "https://i.postimg.cc/tR24w19g/rosh-charcoal-woman-with-pipe-framed.jpg",
@@ -45,6 +40,11 @@ export const ARTWORK_IMAGES = {
     main: "https://i.postimg.cc/Hk7WrBX0/rosh-charcoal-woman-with-body-markings-framed.jpg",
     extra: [],
   },
+  // Father, in Grey
+  "father-in-grey": {
+    main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
+    extra: [],
+  },
   // Her Yellow Glance
   "her-yellow-glance": {
     main: "https://i.postimg.cc/C1ww60tr/rosh-charcoal-wave-framed.jpg",
@@ -53,16 +53,6 @@ export const ARTWORK_IMAGES = {
   // Morning Face
   "morning-face": {
     main: "https://i.postimg.cc/SRvqsMsQ/rosh-charcoal-aerial-landscape-framed.jpg",
-    extra: [],
-  },
-  // Hands That Remember
-  "hands-that-remember": {
-    main: "",
-    extra: [],
-  },
-  // The Drawing Hand
-  "the-drawing-hand": {
-    main: "",
     extra: [],
   },
 };
