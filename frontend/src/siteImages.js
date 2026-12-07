@@ -27,32 +27,32 @@
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
   "the-quiet-hour": {
-    main: "",
+    main: "https://i.postimg.cc/Gm98qFYG/rosh-charcoal-bearded-man-framed.jpg",
     extra: [],
   },
   // Father, in Grey
   "father-in-grey": {
-    main: "",
+    main: "https://i.postimg.cc/BQnXnTmp/rosh-charcoal-woman-in-hood-framed.jpg",
     extra: [],
   },
   // Study No. 7
   "study-no-7": {
-    main: "",
+    main: "https://i.postimg.cc/tR24w19g/rosh-charcoal-woman-with-pipe-framed.jpg",
     extra: [],
   },
   // Unspoken
   "unspoken": {
-    main: "",
+    main: "https://i.postimg.cc/Hk7WrBX0/rosh-charcoal-woman-with-body-markings-framed.jpg",
     extra: [],
   },
   // Her Yellow Glance
   "her-yellow-glance": {
-    main: "",
+    main: "https://i.postimg.cc/C1ww60tr/rosh-charcoal-wave-framed.jpg",
     extra: [],
   },
   // Morning Face
   "morning-face": {
-    main: "",
+    main: "https://i.postimg.cc/SRvqsMsQ/rosh-charcoal-aerial-landscape-framed.jpg",
     extra: [],
   },
   // Hands That Remember
