@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowRight, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import { client, CONTACT, waLink } from "../lib/api";
-import { HOMEPAGE_HERO_ARTWORK, HOME_ARTIST_PHOTO, HOME_COMMISSION_PHOTO, HOME_INSTAGRAM_TILES } from "../siteImages";
+import { HOMEPAGE_HERO_IMAGE, HOMEPAGE_HERO_CAPTION, HOMEPAGE_HERO_ARTWORK, HOME_ARTIST_PHOTO, HOME_COMMISSION_PHOTO, HOME_INSTAGRAM_TILES } from "../siteImages";
 import { Reveal, LineReveal } from "../components/Reveal";
 import ArtworkCard from "../components/ArtworkCard";
 
@@ -68,7 +68,14 @@ export default function Home() {
               transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
-              {featured && (
+              {HOMEPAGE_HERO_IMAGE.trim() ? (
+                <>
+                  <img src={HOMEPAGE_HERO_IMAGE.trim()} alt={HOMEPAGE_HERO_CAPTION || "Rosh Charcoal"} className="w-full h-[62vh] lg:h-[80vh] object-cover" />
+                  {HOMEPAGE_HERO_CAPTION.trim() && (
+                    <span className="absolute bottom-4 left-4 bg-[#171614]/60 backdrop-blur px-4 py-2 text-xs text-[#F6F3EE]">{HOMEPAGE_HERO_CAPTION}</span>
+                  )}
+                </>
+              ) : featured && (
                 <>
                   <img src={featured.main_image} alt={featured.alt} className="w-full h-[62vh] lg:h-[80vh] object-cover" />
                   <Link to={`/artwork/${featured.slug}`} data-testid="hero-featured-link" className="absolute bottom-4 left-4 bg-[#171614]/60 backdrop-blur px-4 py-2 text-xs text-[#F6F3EE] link-underline">
