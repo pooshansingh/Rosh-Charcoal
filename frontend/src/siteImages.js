@@ -27,7 +27,7 @@
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
   "the-quiet-hour": {
-    main: "https://i.postimg.cc/bvNYNpYP/rosh-charcoal-artist-02-seated-blending-single-frame.jpg",
+    main: "",
     extra: [],
   },
   // Father, in Grey
@@ -69,10 +69,19 @@ export const ARTWORK_IMAGES = {
 
 /* ------------------------------------------------------------
  *  HOMEPAGE BIG TOP IMAGE (hero)
- *  Write the name of the artwork to show at the top of the homepage,
- *  exactly as it appears above in quotes, e.g. "unspoken".
- *  Leave "" to keep the current one (The Quiet Hour).
+ *  This picture is used ONLY at the top of the homepage. Changing it
+ *  does not affect the gallery or any other section.
+ *  Leave "" to show a gallery artwork there instead (see below).
  * ------------------------------------------------------------ */
+export const HOMEPAGE_HERO_IMAGE =
+  "https://i.postimg.cc/bvNYNpYP/rosh-charcoal-artist-02-seated-blending-single-frame.jpg";
+
+// Small label on the bottom-left corner of the hero picture.
+// Leave "" for no label.  Example: "Rosh at work in the studio"
+export const HOMEPAGE_HERO_CAPTION = "";
+
+// Only used when HOMEPAGE_HERO_IMAGE above is "": the gallery artwork
+// to show instead, e.g. "unspoken". Leave "" for The Quiet Hour.
 export const HOMEPAGE_HERO_ARTWORK = "";
 
 /* ------------------------------------------------------------
