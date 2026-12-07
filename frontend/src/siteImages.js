@@ -26,7 +26,7 @@
  * ------------------------------------------------------------ */
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
-  "Roshan Singh": {
+  "the-quiet-hour": {
     main: "https://i.postimg.cc/bvNYNpYP/rosh-charcoal-artist-02-seated-blending-single-frame.jpg",
     extra: [],
   },
