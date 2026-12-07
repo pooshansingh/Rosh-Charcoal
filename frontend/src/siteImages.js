@@ -26,8 +26,8 @@
  * ------------------------------------------------------------ */
 export const ARTWORK_IMAGES = {
   // The Quiet Hour
-  "the-quiet-hour": {
-    main: "https://i.postimg.cc/sxtXYZjT/A-Life-Unsaid.png",
+  "Roshan Singh": {
+    main: "https://i.postimg.cc/bvNYNpYP/rosh-charcoal-artist-02-seated-blending-single-frame.jpg",
     extra: [],
   },
   // Father, in Grey
